@@ -153,7 +153,14 @@
       item && typeof item.id === 'string' && videoIdPattern.test(item.id) &&
       typeof item.title === 'string' && !ids.has(item.id)
     );
-    shortsGrid.prepend(...newVideos.map(renderShort));
+    const savedTitleOverrides = new Map([
+      ['시온라이트 쇼츠 1', '넌 왜 그것밖에 못하니?'],
+      ['시온라이트 쇼츠 2', '인생의 "마지막 페이지"'],
+    ]);
+    shortsGrid.prepend(...newVideos.map((video) => renderShort({
+      ...video,
+      title: savedTitleOverrides.get(video.title) ?? video.title,
+    })));
     shortsSection.hidden = shortsGrid.childElementCount === 0;
   });
 </script>
