@@ -132,6 +132,8 @@
       card.insertAdjacentHTML('beforeend', '<p><a href="https://billygraham.org/answers/elderly-mother-needs-your-prayers-and-practical-help" target="_blank" rel="noopener" style="color:inherit">빌리 그레이엄 전도협회 공식 원문 보기</a></p>');
     }
     const answerLinks = [
+      [/^엘튼\s*존의\s*한마디,\s*레논의\s*마지막\s*무대[?？]?\s*021\.?$/, 'https://podcast.gospelinlife.com/e/friendship/', '팀 켈러 공식 설교 소개 (한글 자동 번역)'],
+      [/^거짓말\s*한\s*마디로\s*아내가\s*무너졌다[!！]?\s*020\.?$/, 'https://billygraham.org/answers/how-can-i-begin-to-forgive-my-husband-for-being-unfaithful-and-rebuild-our-marriage-after-such-betrayal', '빌리 그레이엄 공식 문답 보기 (한글 자동 번역)'],
       [/^(?:004\s*\.?\s*)?조금만\s*기다려\s*달라고\s*했는데(?:[.…\s]*)$/, 'https://billygraham.org/answers/my-wife-and-i-never-did-get-along-very-well-so-when-she-died-i-thought-it-wouldnt-bother-me'],
       [/^다시\s*웃어도\s*될까[?？]?\s*$/, 'https://billygraham.org/answers/will-i-ever-stop-grieving-and-find-hope-again'],
       [/^늙어도 끝이 아니다\s*다시 시작하라\s+019\.?$/, 'https://billygraham.org/answers/what-does-the-bible-say-about-growing-old'],
@@ -140,11 +142,13 @@
     const answer = answerLinks.find(([pattern]) => pattern.test(title));
     if (answer) {
       const link = document.createElement('a');
-      link.href = answer[1];
+      link.href = answer[2]
+        ? 'https://translate.google.com/translate?sl=en&tl=ko&u=' + encodeURIComponent(answer[1])
+        : answer[1];
       link.target = '_blank';
       link.rel = 'noopener';
       link.style.color = 'inherit';
-      link.textContent = '빌리 그레이엄 공식 문답 보기 (한글)';
+      link.textContent = answer[2] ?? '빌리 그레이엄 공식 문답 보기 (한글)';
       const paragraph = document.createElement('p');
       paragraph.append(link);
       card.append(paragraph);
