@@ -131,6 +131,22 @@
     if (id === 'D4pb428t37c') {
       card.insertAdjacentHTML('beforeend', '<p><a href="https://billygraham.org/answers/elderly-mother-needs-your-prayers-and-practical-help" target="_blank" rel="noopener" style="color:inherit">빌리 그레이엄 전도협회 공식 원문 보기</a></p>');
     }
+    const answerLinks = [
+      [/^늙어도 끝이 아니다\s*다시 시작하라\s+019\.?$/, 'https://billygraham.org/answers/what-does-the-bible-say-about-growing-old'],
+      [/^그 사람이 떠날까 봐 무서워[.。]?\s+018\.?$/, 'https://billygraham.org/answers/my-boyfriend-gave-me-an-ultimatum-about-sex'],
+    ];
+    const answer = answerLinks.find(([pattern]) => pattern.test(title));
+    if (answer) {
+      const link = document.createElement('a');
+      link.href = answer[1];
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.style.color = 'inherit';
+      link.textContent = '빌리 그레이엄 공식 문답 보기 (영문)';
+      const paragraph = document.createElement('p');
+      paragraph.append(link);
+      card.append(paragraph);
+    }
     return card;
   }
 
