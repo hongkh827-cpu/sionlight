@@ -173,7 +173,7 @@
     const ids = new Set(list.map(({ id }) => id));
     const newVideos = saved.filter((item) =>
       item && typeof item.id === 'string' && videoIdPattern.test(item.id) &&
-      typeof item.title === 'string' && !ids.has(item.id)
+      typeof item.title === 'string' && !ids.has(item.id) && item.id !== 'f0WEbP4ifxs'
     );
     const savedTitleOverrides = new Map([
       ['시온라이트 쇼츠 1', '넌 왜 그것밖에 못하니?'],
